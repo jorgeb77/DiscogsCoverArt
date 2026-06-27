@@ -1,0 +1,786 @@
+object frmMain: TfrmMain
+  Left = 0
+  Top = 0
+  Caption = 'Discogs Cover Art - Incrustador de Car'#225'tulas MP3'
+  ClientHeight = 677
+  ClientWidth = 1078
+  Color = clWhite
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  TextHeight = 15
+  object pnlInferior: TdxPanel
+    Left = 0
+    Top = 617
+    Width = 1078
+    Height = 60
+    Align = alBottom
+    LookAndFeel.SkinName = 'Blue'
+    TabOrder = 0
+    ExplicitTop = 621
+    object lblStatus: TcxLabel
+      Left = 8
+      Top = 15
+      Caption = 'Listo'
+      ParentFont = False
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clWindowText
+      Style.Font.Height = -16
+      Style.Font.Name = 'Segoe UI'
+      Style.Font.Style = []
+      Style.TextColor = clGreen
+      Style.IsFontAssigned = True
+      TabOrder = 1
+      Transparent = True
+    end
+    object btnIncrustar: TcxButton
+      Left = 849
+      Top = 8
+      Width = 171
+      Height = 40
+      Caption = 'Incrustar Car'#225'tula'
+      Enabled = False
+      LookAndFeel.SkinName = 'Office2010Silver'
+      OptionsImage.Glyph.SourceDPI = 96
+      OptionsImage.Glyph.Data = {
+        89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+        F80000000473424954080808087C0864880000032D4944415448899D954F6F1B
+        5510C07FB35E939AB6891D1ADC22125041422A940AC4A1DC907A40202452A8B8
+        70E00BF001F80808A9871E3920C4A1E2046D39542DB46911E24F40150D898CC3
+        DF9038899DD6B19DF5EEDABBFB763838B1EBDA213673DA999D79BF7933F3DE93
+        8F3F398F088808C38AAA128621C698FBEC70F1C2675CBD7219592D963F07A6E5
+        7F105415CF7351D57B8CA8C2A585F9F9D36F9E7E0D1B98AEF8966CFAC3EF208E
+        631ABE009DD84C4A259DD2D7774CB688C8A62FFC514E0CB4A80013A3167EA054
+        9C2651D81D7774DC904969BB1CF6301927045E7936C5C4C104AACAD7B980FC5A
+        ABE6BBC9508027B33613073B193F3769F3FCE47EAA5ECC8D7C032FE82559832E
+        FEF8A1042F3E31D2D68D3158DBD397D99FE0E947927DE306061C1E4D748D7214
+        455DFF771BC2BE804823AA51B5CBB6588C28D70D26D62E80AAB2E5C7E4D783BE
+        809E1EA82A5F56AEB1DC5CE6AD4367184F8E0350F162BEB8ED03ADF10C1A6EDF
+        05F7DCC1ACF3237F379730C45CAFDD24D6B827A81654BA0FD7A080DFFCDFB9E5
+        FEDCD637C20DE6DC5FBA020ACD55CE173FE5076776384029283153BDD9E330EB
+        FC4465BB1F9EF1F8AA7A1D8D0D0B5E8EBCB73818A06E5C2E57AE62303D0E06C3
+        4CB555AA6BD519DCB0DEFEF7EDD6F7AC07C5BD0139EF57BCD8DBD5A91816B950
+        BEC44A50404DAB271227DFDBE74D26F32B77E59FF57549E14A765F438CBF2577
+        361D596B3EC48933EF0F7E0E8A61A9F511B70023CD2367C76A2737EEAE887E37
+        BFA4C7B3B13E3616EA9FB95B5A2A1635B761870F1F3BF5EEC000008DB57DF124
+        E254242299FB7DD68B25AAB51A20B658726E28C04EF67DE1DBE04C3A4D329904
+        1441ACA12EBB9DFA0358DB177E6A740AD5980F6E585896002F61965CEA7EEBA4
+        DBAAAAC7D347067A6D9A5E671096D732141C183F906434D5095720B0040B8B9A
+        AFD8C0C567C60E4FEF0589A28846C36FEB57EA2105E0ED930F7262EA81B6DD18
+        83E3280B85808FBE71B1E7E66EBF21FCF7A3AF80892282306829C06AF951E000
+        082CFEB58CEB350008C310D11819C9B64AF4EACBA706A94E8FBCF0CE87648FF5
+        C61A63B0139D64876AF2BDA280AA5681F45347A7DA76C77130C6B0B01AA0AAD5
+        7F01D417952A16AF5E8E0000000049454E44AE426082}
+      TabOrder = 0
+      OnMouseEnter = btnSalvarTokenMouseEnter
+      OnMouseLeave = btnSalvarTokenMouseLeave
+      OnClick = btnIncrustarClick
+    end
+  end
+  object pnlTopo: TdxPanel
+    Left = 0
+    Top = 0
+    Width = 1078
+    Height = 57
+    Align = alTop
+    LookAndFeel.SkinName = 'Blue'
+    TabOrder = 1
+    object lblToken: TcxLabel
+      Left = 13
+      Top = 12
+      Caption = 'Token :'
+      ParentFont = False
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clWindowText
+      Style.Font.Height = -16
+      Style.Font.Name = 'Segoe UI'
+      Style.Font.Style = []
+      Style.IsFontAssigned = True
+      TabOrder = 2
+      Transparent = True
+    end
+    object edtToken: TcxTextEdit
+      Left = 70
+      Top = 16
+      Properties.EchoMode = eemPassword
+      Style.LookAndFeel.SkinName = 'Blue'
+      StyleDisabled.LookAndFeel.SkinName = 'Blue'
+      StyleFocused.LookAndFeel.SkinName = 'Blue'
+      StyleHot.LookAndFeel.SkinName = 'Blue'
+      StyleReadOnly.LookAndFeel.SkinName = 'Blue'
+      TabOrder = 0
+      Width = 380
+    end
+    object btnSalvarToken: TcxButton
+      Left = 461
+      Top = 8
+      Width = 148
+      Height = 40
+      Caption = 'Guardar Token'
+      LookAndFeel.SkinName = 'Office2010Silver'
+      OptionsImage.Glyph.SourceDPI = 96
+      OptionsImage.Glyph.Data = {
+        89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+        F80000000473424954080808087C086488000002F8494441544889A5945B681C
+        6514C77F677736BB43766D4D371B92A609086E9512439504A4ADA11441D0E283
+        E08B5210C12A82DA162128C5B622BD802D943E544B2B015F8AFA66501129F19A
+        5EA424B636BD5831698A91B6DB742FDF7677768E0F4DA6099DE96693F3F89D33
+        BFDFFF3B7C8C30CF4A2EAE23628500A8B8CA7F376EFBCE492DD0745B9C2D2FA7
+        796E4D73A4A5D15E89F008A028E7AE5E33BF7FDEFF8FEEEA3B4FE656B976C1EB
+        2F3CC4BE2D9DF5B168F87D6023220DB306542FABD27B65A2F0C5FAB77F62E852
+        76EE820DCFB6D1B7BD6B2922DF21B222705055CB05B36BECEAE47BDDAF1DE7FA
+        6499703578AA21CAB707D644A275E11F10E9F4819680730A8B1D63AC72D1AC4E
+        D8D6854571EBCC3783D7085513BCB2BE9D447D6423228FFBC0F3C01337B3A50E
+        A758EC724CD10822C0CE17D73685A211A92E58D795027835A0FDEBE5F1DC99A5
+        CFF433787A62187470EABC3D6E87BB1F6EADAF2E6858148D018FF9F5143A972D
+        B11A0EF7AE60653A9104E9B8DB95472396605513000F20E21BC43126E598E2D0
+        F3AB1A07801E20E9E1A71ED05C0419544B88D4CD3C2C170A38A608D00ABCE4F3
+        DD4845B9FF8A9A93315A9BEC32F06700DCB7149D2C39EEA98B63F960417332C6
+        B14F7B685A12DB0A78CFB31A7CAA0EFD76365332B75DFF154DC397B7273E4064
+        5B8DF0F382ECD87B740CF059516BCA83EFA815AEAAC30A4F1FFA7A3CFBFDC9EB
+        F70AD2CBE21CFF6C2DCBDBE21F21B235009E037E019C692E7016D8EC2ADD07BE
+        1A1DDBB47FC4637AFFA2745B9C63079FA22565EF2414EAF5810F287A45908313
+        374B3FBBAE46511E04723953C9FD3894E148FF38A72F6667DD4A3CF8273DB434
+        DA7B08C9BB01C9E35F0EFC9B9FB851E2C3BEBFB99577984B89074FD91F23B239
+        00CED0A5AC3CF9C68939416796B5FBAD0E5A52F65E443605C1815CC5D59AE100
+        56382C00EF04C10BC58A8C8CE619FE2B373F01222022AA8A63CC3DC94746F3AC
+        7EF3E4BCE077040A7EF08526F704AA2E8E3139C714E333CE179CDC13FC712143
+        D27613EABAB31A0B4D3E5DFF0354416B1AEC9826400000000049454E44AE4260
+        82}
+      TabOrder = 1
+      OnMouseEnter = btnSalvarTokenMouseEnter
+      OnMouseLeave = btnSalvarTokenMouseLeave
+      OnClick = btnSalvarTokenClick
+    end
+  end
+  object pnlBusca: TdxPanel
+    Left = 0
+    Top = 57
+    Width = 1078
+    Height = 50
+    Align = alTop
+    LookAndFeel.SkinName = 'Blue'
+    TabOrder = 2
+    ExplicitTop = 44
+    object lblArtista: TcxLabel
+      Left = 8
+      Top = 9
+      Caption = 'Artista :'
+      ParentFont = False
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clWindowText
+      Style.Font.Height = -16
+      Style.Font.Name = 'Segoe UI'
+      Style.Font.Style = []
+      Style.IsFontAssigned = True
+      TabOrder = 4
+      Transparent = True
+    end
+    object lblAlbum: TcxLabel
+      Left = 249
+      Top = 9
+      Caption = #193'lbum :'
+      ParentFont = False
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clWindowText
+      Style.Font.Height = -16
+      Style.Font.Name = 'Segoe UI'
+      Style.Font.Style = []
+      Style.IsFontAssigned = True
+      TabOrder = 5
+      Transparent = True
+    end
+    object lblTrack: TcxLabel
+      Left = 538
+      Top = 9
+      Caption = 'Track :'
+      ParentFont = False
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clWindowText
+      Style.Font.Height = -16
+      Style.Font.Name = 'Segoe UI'
+      Style.Font.Style = []
+      Style.IsFontAssigned = True
+      TabOrder = 6
+      Transparent = True
+    end
+    object edtArtista: TcxTextEdit
+      Left = 70
+      Top = 10
+      Style.LookAndFeel.SkinName = 'Blue'
+      StyleDisabled.LookAndFeel.SkinName = 'Blue'
+      StyleFocused.LookAndFeel.SkinName = 'Blue'
+      StyleHot.LookAndFeel.SkinName = 'Blue'
+      StyleReadOnly.LookAndFeel.SkinName = 'Blue'
+      TabOrder = 0
+      Width = 175
+    end
+    object edtAlbum: TcxTextEdit
+      Left = 308
+      Top = 10
+      Style.LookAndFeel.SkinName = 'Blue'
+      StyleDisabled.LookAndFeel.SkinName = 'Blue'
+      StyleFocused.LookAndFeel.SkinName = 'Blue'
+      StyleHot.LookAndFeel.SkinName = 'Blue'
+      StyleReadOnly.LookAndFeel.SkinName = 'Blue'
+      TabOrder = 1
+      Width = 218
+    end
+    object edtTrack: TcxTextEdit
+      Left = 585
+      Top = 10
+      Style.LookAndFeel.SkinName = 'Blue'
+      StyleDisabled.LookAndFeel.SkinName = 'Blue'
+      StyleFocused.LookAndFeel.SkinName = 'Blue'
+      StyleHot.LookAndFeel.SkinName = 'Blue'
+      StyleReadOnly.LookAndFeel.SkinName = 'Blue'
+      TabOrder = 2
+      Width = 222
+    end
+    object btnBuscar: TcxButton
+      Left = 909
+      Top = 4
+      Width = 116
+      Height = 40
+      Caption = 'Buscar'
+      Default = True
+      LookAndFeel.SkinName = 'Office2010Silver'
+      OptionsImage.Glyph.SourceDPI = 96
+      OptionsImage.Glyph.Data = {
+        89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+        F80000000473424954080808087C086488000004B349444154488995955B6C54
+        551486BF7D2E73E974A6D34E81420A4887966901A5400B435B8560C412091209
+        0A284662F441125F8CF10D9F344663A231C69828DA070C26DC0C15814002A180
+        D12050A11028545AA09D425BE85C3A9773960FA5A3BD00E57F3B39D9DFBFD75A
+        FF3A47F110552E58C4CA556B282808AC40B101A8018AEFBFEE009A10B6F7F7DF
+        3D7070FF3E4E361D45448631D45860A514EBD66FA26A714D4829F5BD522A0C60
+        E83A1E8F0780582C46C6B20010919322B2F942F3D98B0DDBBE2593493FDC60DD
+        86D75914AE5D0AEC554AF926174DA22254C6C4098518BA8EA66908D0D915E1EF
+        F32DDCECEC4244EEF5F6DD5DF3D7E93F8FFCBA6747B6127D247CFE82453CFFC2
+        EA9052EAB0A669BEEA85952CAC7C0ABF3F0FB7DB8DD3E9C4344D4CD324DFEFA7
+        AC348827C7CDD9E60BCEAEC8ED97F2FCF9BF58994C77E7CD0E00B4FFC3354DA7
+        7ED51AEEB7C557B5601EA5C1125C2E176E970B5DD346DE07A51415A159D48617
+        01E48AC8B6CAAA25CAE1748E36289B554E7E416085522A3CB96812A5C112DC2E
+        17A6618CD5C961AA0D575336B30411AA4CD3B132585A3E8641A8023598162A42
+        65988681310EF85025CB97D60120221B8BA7CD186D501028045862E83A132714
+        E27038C6051F52697006A6692010F6E5F9471B68833D9EEAF178300C63E879DC
+        D2759D02BF1F60EAD03A3C90F0B8F0ACB2C197D106F7B3DB118BC560C4468E47
+        9665D1D37B17051D4AA9D106BDBD770069CA58169D91EEC736B8DC7A8D743A0D
+        D014EDBF078C5834D3349937BF3AAE947A2D9118A06C6690A19B3C4229DBB62F
+        1D3872F468477764E780D7FC26322BD0EDAC7B72F8A7C2300CDEDFFA19F979B9
+        27748DF0D335612A42650FA48A48EBB578EFCBA7FB6E9D6FEDBF33ADB9ABA3BC
+        2B192BCF38F50A5B57E5407058C80B66D671B23FE40BD896569DDFC9CEBD8DDC
+        E9E9A5365C3D662529B17EFAE8F2F1AACBD13B4D4A2927066098C07FB3CEB668
+        F2EC652CDBF2A3D774E5FCD69F4886BBA220BDD768B97889AB6DFFE0F37AC9F7
+        E765D3655916ADEDED47F6F4B4E626C55A0EB403A7807DC036E053A5D41B6A08
+        BEF49D06AF6EBAF603353DDD1DC4FBBBC9B1FA7E9F3270565362550DCEC818CA
+        393D7D7D682EC787676A269274685AB2BB676BFC4A3B03D76F116FBB49D18BCB
+        C80D95883165DE6AEADEFC2A0B8FC71328DD8BC36D37A592D4A7E32AEAD4D54A
+        B16563269D59D2D57DBB1840293A3203D26A415029655FFF723B7DA7CE65DB17
+        7866E1E05CC39BBFF6EAA6998527075200C74DA7AFFEFCC12FA2C7FED841B0AC
+        BCB178EA8C46AFCF9F05284DD1EF102C73FAD607A600305C2EC72EA5A889C712
+        24938370A0BEA5F19368DBF106005A9ACFD0D27C66D4E19CD2E9CC7975C9B0DF
+        64E1CA5A8AD63EA7392705A64BC6C2508AD9A3E11F47AF1EFBEE81B7D23D6EA6
+        6D598F774E698E88E44A3A1315CBC65114E08977374E509A7E18989BB91B458B
+        C7136B93C9540438341E3840F15B6B297C76F1666751E0B6A4D2EF59D13862DB
+        185E0F4AD3370173AD5802B1AC76A3B569FB096F5168928870E3F46EDA9A1A1E
+        0A0730F37D009F63DB6E2B9640446E89080888C82149A5AFD8A9744AE06DE3EC
+        CF1F3C1238A6447667A2F1574464976DDB3FA46EF792BC1121D278EC9CABB8A8
+        542C8B78DB0DFE051A6BECE1AB1FBEAF0000000049454E44AE426082}
+      TabOrder = 3
+      OnMouseEnter = btnSalvarTokenMouseEnter
+      OnMouseLeave = btnSalvarTokenMouseLeave
+      OnClick = btnBuscarClick
+    end
+  end
+  object pnlContenido: TdxPanel
+    Left = 0
+    Top = 107
+    Width = 1078
+    Height = 510
+    Align = alClient
+    TabOrder = 3
+    ExplicitTop = 88
+    ExplicitHeight = 533
+    object Splitter1: TcxSplitter
+      Left = 300
+      Top = 0
+      Width = 4
+      Height = 508
+      ExplicitHeight = 531
+    end
+    object Splitter2: TcxSplitter
+      Left = 807
+      Top = 0
+      Width = 4
+      Height = 508
+      AlignSplitter = salRight
+      ExplicitHeight = 531
+    end
+    object pnlArchivos: TdxPanel
+      Left = 0
+      Top = 0
+      Width = 300
+      Height = 508
+      Align = alLeft
+      LookAndFeel.SkinName = 'Blue'
+      TabOrder = 0
+      ExplicitHeight = 531
+      object lblTituloArq: TcxLabel
+        Left = 0
+        Top = 0
+        Align = alTop
+        AutoSize = False
+        Caption = 'Archivos MP3'
+        ParentFont = False
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -16
+        Style.Font.Name = 'Segoe UI'
+        Style.Font.Style = []
+        Style.LookAndFeel.SkinName = ''
+        Style.TextColor = clTeal
+        Style.IsFontAssigned = True
+        StyleDisabled.LookAndFeel.SkinName = ''
+        StyleFocused.LookAndFeel.SkinName = ''
+        StyleHot.LookAndFeel.SkinName = ''
+        Properties.Alignment.Horz = taCenter
+        TabOrder = 2
+        Height = 25
+        Width = 298
+        AnchorX = 149
+      end
+      object pnlBotonesArq: TdxPanel
+        Left = 0
+        Top = 25
+        Width = 298
+        Height = 50
+        Align = alTop
+        LookAndFeel.SkinName = 'Office2010Silver'
+        TabOrder = 0
+        ExplicitTop = 22
+        object btnAgregarArchivos: TcxButton
+          Left = 7
+          Top = 4
+          Width = 100
+          Height = 40
+          Caption = 'Archivos'
+          LookAndFeel.SkinName = 'Office2010Silver'
+          OptionsImage.Glyph.SourceDPI = 96
+          OptionsImage.Glyph.Data = {
+            89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+            F80000000473424954080808087C086488000003EA494441544889AD964D6C54
+            5514C77F67E6CD949996D699968C2D83C5162C21C4100D521626D646C4AE8088
+            2606358A4B220B37124DDA1A114CD4851A62D404D18A468D280B632112211129
+            44AD5488B64E53EC683B549099D2D737EFEBB8A04C67CA87347876F79E77FFBF
+            77EE3DE79E2B14D9AEF73F64F5EA359F036B4544B80EEBF9A1AF239319EDEC7C
+            EE1946FE4A5FE60F140FA614AF5B1CC071DD8E58BCBABD7DDBABD4D625FF0320
+            C26CC48BD65D1512B8CA9A59DB14A46326E47F034C41DA67426E18108F555D06
+            A99937AFE3D9E73B01306E14B0F4B6062627F3388E5B3CDDEE98E31D00C69D8F
+            BD05220842EF4413F6894909CD222E052AC35ED5E21A5E0B1BF2E4A5F950E8E2
+            BF1B89A5ADDF88C8BD00FD59E8FF7172D651087AF0A13B82EB572C349E104AB3
+            D0005A62E541AA2B0C7ECFE40B8EFA9A3096E3130A0A75B110B6ABF48F5898B6
+            121458BE304ADEF5F965D8C2575A32E364678A031822222B1795B3A9A59AA7DE
+            3E4DD6F4091BC20B1B6AE93E91235E6E10AF083272DE61CB03F3D8B23BCDA696
+            1A5C4FA9BD29C4E15FC7F9FAE77151BD727485DD4E9FB3D9B0320640DBF24ACE
+            9B5EE1A3632993770E9E652CE7B22851C6A153E3BCD13DC691810B544682D7DC
+            BE42161D4F992CAF8F908C87B867E95C0EF4E50A8BEF6A8C724B7588EA0A83FE
+            D13C172C9FE6C5511E5C1963DBDED16B024AF2E5B39EF3BCF8701D07FA72B8D3
+            017026E7722C65B279D73013799F650BE67074C0E4CDEE31D6ADB85807FE55B6
+            A8A40E8EA54C1A7A73EC3F91A3755965617E68CCA6F7F474763D7A779CC18C4D
+            4322CCF70313A960C4D93E141DE75B5B8C9884137581689B377528D2B663C08F
+            57181236844C76BA5862E541C286100A0A13799F7F26A6432A3384DBEB2358AE
+            F7553636F6F8D0DC3F37FB739C8DA04941D26512E80ABAFECB475EDA39296D3B
+            060A75301B5334A5F3CF36FB4D23FBC4D055253E552CCB3A6A5956AB914DF7B5
+            8220222C5BD2C0A2640C2338339D15CFF3F13C1F54F115323AC9A964A6E34AE2
+            55184424D43C1AB0B79628EDFE600FF7AD5E73C5E3B22C1BDB760AE3E3CEDFF3
+            BBACC1C322D2586584C9BA36AA4A0C835796B4F0EEE95EBA33A9A1EBBA757CDF
+            2F110770D4CF00C9DA70393B9B5A698C5415C43F4A9F64FF99414464414916A9
+            82AAEACCAE6659F665D072311202E9117BA2F1F5E19FE8BC751579CF654FFA24
+            7B477EBB24385C0A4001BE50D5425FF63C0FB7B828A6AC2E106D2B936097A55E
+            FBA1334398A6497538CABED1FE223DBA4A009F7EF23189C4CDEB858BFD5901CF
+            F5B06D077FC665E3A9622CD088E5E4EF771CBBF9BB73A52F0A5FB54755B7CFBA
+            C1175BEDDA56EA9F7E244A20B03520B21148026955EDF255B7FFF1DE97E6BF73
+            6BAF0053BF3F4C0000000049454E44AE426082}
+          TabOrder = 0
+          OnMouseEnter = btnSalvarTokenMouseEnter
+          OnMouseLeave = btnSalvarTokenMouseLeave
+          OnClick = btnAgregarArchivosClick
+        end
+        object btnAgregarCarpeta: TcxButton
+          Left = 116
+          Top = 4
+          Width = 100
+          Height = 40
+          Caption = 'Carpeta'
+          LookAndFeel.SkinName = 'Office2010Silver'
+          OptionsImage.Glyph.SourceDPI = 96
+          OptionsImage.Glyph.Data = {
+            89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+            F80000000473424954080808087C086488000002CA494441544889B595DF4B93
+            5118C7BFE7BCEFE65E37B7E90A4759963F4A1141A80C25936EBA08822EC284A0
+            8B7EDE04FD015E1405D19545975D44201405151275D3559A221595964936C5E6
+            2F5CD244DDDCDEF73DE7E962BACDE9DC26F68597179EF79CE7F39CEF39CF7BD8
+            ED0B950000C6B04A44809484E7DD33F8E25BC066A536D6B87B19630DA91F8848
+            00E8A8AF725D6A7BF8CBFCF8737E5300F6EE6E3D6D3480889E99425E1C185D5C
+            881A728371B1F7FB6F41BCF9309B5841C60A186BB1A84ACB817DAE8CD51251B7
+            C769399A0CE01967E520C658536A6C4B01CB90FF0B48D596036ACBEDE868ABC1
+            E5933B00246DB2D3AEA0B25403E72CEDE4748AE802A6881F462A2BB17D2F2EB2
+            D63E7835955881DBA96E2AB9103239F98AEC402C160738F2959C93131122EBF7
+            46EF44209200700EE4DB72DF0EDD90F1064B21F7F40DC63A5F050087A6AC395E
+            992404C14858A313C127197E44A00E4D7067E770730D2AEA9565408EF61011A2
+            86000123BF99EB4C3FF70EFAB96BF7047356CF727B75906977A2754A7521501E
+            03D87303E8A68424C0007FD26E6D3C34C28B7A186379C96356FC885B94AD8424
+            1866CC1A13DC9C635A31002B11F9010C253F8CB12E55B371284A76FE1311A2BA
+            585325805BD13F7FAF877DE388F8A7111E9B82F7D43138AACAA016E4E0BF6112
+            E43AA7863126FDF71F63AE6F201EF3341F0400F06C37584A826EA6BF0FD249CD
+            0640448824591387824901C629A919B69D3802EFE9E33CAFD8534AA600B75A58
+            7F2640AA3504CC0790DFDAA9EEBF176256071926484858BD1EECB97676BBB6CB
+            FB955B2DA3E66218EAE7E1F9BA4C4D6698ABFF37C19D7BF1D47DF8FC3877CF48
+            DDD04468E9064909B5C00EC69573006A45680924C4B8DA74F553468B525571B3
+            01850DEE7648A989D01288689A88000288E82DE9864FEA864EC0958C77725A11
+            BD3417C3AD44F4424AF9489F0D223A1940E075D780ADC45B4942203C36897F86
+            9F3F177CF907280000000049454E44AE426082}
+          TabOrder = 1
+          OnMouseEnter = btnSalvarTokenMouseEnter
+          OnMouseLeave = btnSalvarTokenMouseLeave
+          OnClick = btnAgregarCarpetaClick
+        end
+        object btnLimpiarArchivos: TcxButton
+          Left = 240
+          Top = 4
+          Width = 30
+          Height = 40
+          LookAndFeel.SkinName = 'Office2010Silver'
+          OptionsImage.Glyph.SourceDPI = 96
+          OptionsImage.Glyph.Data = {
+            89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+            F80000000473424954080808087C086488000002B1494441544889ED944D4F13
+            511885CF7BFB31B4B4A5D0A62D3240351A43B40A95C806E2C285A9464364E30E
+            0524297FC08DD1DF60DCA81489093121E9CA76E3CA1889DD90682091E806D400
+            A1206DA97C0CEDCC7521D699F6B6FD039CE5CC3BCF9973E7BC031CAB8E4CA28B
+            21A71BE79C4DD000E48A859A00BFD480CB6E0FBC56096BCA7E7D83BBF2293C3D
+            DFE7BF79A2637830D0319FCA6C22AD1C08E141BB03B3BD57E88E7C72E276A0F3
+            878DD1EEC7CC56758390D38D2717FAFC8CB177446C58622639E293132293A0DD
+            8199F000F924DB24117B08A21B3D6E4FFC4B3EB7BBBCF7BB34C7F40F79AC0D30
+            111B22A22E0020A25197C53239DDDD4F21577315388D1ECD763162435EAB543D
+            81068EC140E7BCC4984C44E1A307C3126372C4FF3789DD64AE800300E77C4A51
+            D547CF57BE227DF83F2D959F6BC8D58CE9EE7E72592C2F88684C0778992B2863
+            FBAA8A40833D464423BA7B314555C7A30B293EB79DAE9E0000D2CA0152994D5C
+            F7C9492B636DBA243D6646ED8D66F32D13B10AF884002E4C502F895E7AF80701
+            5C98A03C49C42F27255D12035CAB0D07CA5A54AE7CB18003B508889392A26AC8
+            D659C4AA09823607662E55B6A544FFD72E9F9C486D6F1A9A53D7206817C339E7
+            53003E55ABB068E32B0CCE343AF12A3C407EC91613F4FCFE9EAA26047BD21EF1
+            B525E6B35B582FFB1F190C5A251B5EF7F633AF648B314115A30B293EBBB68288
+            4F4E486515B630D67ECDDF9A7CBFB5C17F1D2A25A6E1239F7534C163B1476BF5
+            7C7127837B9FE7F84EA130CE398F95DE94D888C324452FBA5A0C090C06F96201
+            4CE371CEF952395C5F459109E77C89693C9E2F185B6538A275651F7662BB3DAE
+            9638889615557D2C5A7F40B7273E39293196E69AF6E0CDEAF78D673FBF81EBE6
+            849B7CD51B80C72A61299FC3623E2B1A29E974A313E1A616E48B45BC4DAF42AB
+            397D2C81FE00DCBB5F684BFFBF360000000049454E44AE426082}
+          TabOrder = 2
+          OnClick = btnLimpiarArchivosClick
+        end
+      end
+      object lbArchivos: TcxListBox
+        Left = 0
+        Top = 75
+        Width = 298
+        Height = 431
+        Align = alClient
+        ItemHeight = 15
+        MultiSelect = True
+        Style.LookAndFeel.ScrollbarMode = sbmClassic
+        Style.LookAndFeel.ScrollMode = scmClassic
+        Style.LookAndFeel.SkinName = 'SkinAzul'
+        StyleDisabled.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleDisabled.LookAndFeel.ScrollMode = scmClassic
+        StyleDisabled.LookAndFeel.SkinName = 'SkinAzul'
+        StyleFocused.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleFocused.LookAndFeel.ScrollMode = scmClassic
+        StyleFocused.LookAndFeel.SkinName = 'SkinAzul'
+        StyleHot.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleHot.LookAndFeel.ScrollMode = scmClassic
+        StyleHot.LookAndFeel.SkinName = 'SkinAzul'
+        StyleReadOnly.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleReadOnly.LookAndFeel.ScrollMode = scmClassic
+        StyleReadOnly.LookAndFeel.SkinName = 'SkinAzul'
+        TabOrder = 1
+        OnClick = lbArchivosClick
+        ExplicitTop = 52
+        ExplicitHeight = 477
+      end
+    end
+    object pnlPreview: TdxPanel
+      Left = 811
+      Top = 0
+      Width = 265
+      Height = 508
+      Align = alRight
+      LookAndFeel.SkinName = 'Blue'
+      TabOrder = 1
+      ExplicitHeight = 531
+      object lblVistaPrevia: TcxLabel
+        Left = 0
+        Top = 0
+        Align = alTop
+        AutoSize = False
+        Caption = 'Vista Previa'
+        ParentFont = False
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -16
+        Style.Font.Name = 'Segoe UI'
+        Style.Font.Style = []
+        Style.IsFontAssigned = True
+        Properties.Alignment.Horz = taCenter
+        TabOrder = 2
+        Height = 22
+        Width = 263
+        AnchorX = 132
+      end
+      object imgPreview: TcxImage
+        Left = 0
+        Top = 22
+        Align = alTop
+        Properties.FitMode = ifmProportionalStretch
+        Style.LookAndFeel.SkinName = 'Blue'
+        StyleDisabled.LookAndFeel.SkinName = 'Blue'
+        StyleFocused.LookAndFeel.SkinName = 'Blue'
+        StyleHot.LookAndFeel.SkinName = 'Blue'
+        StyleReadOnly.LookAndFeel.SkinName = 'Blue'
+        TabOrder = 0
+        Height = 265
+        Width = 263
+      end
+      object pnlInfoImagen: TdxPanel
+        Left = 0
+        Top = 287
+        Width = 263
+        Height = 219
+        Align = alClient
+        LookAndFeel.SkinName = 'Blue'
+        TabOrder = 1
+        ExplicitHeight = 242
+        object lblTitulo: TcxLabel
+          Left = 8
+          Top = 8
+          AutoSize = False
+          Caption = '-'
+          ParentFont = False
+          TabOrder = 0
+          Transparent = True
+          Height = 30
+          Width = 249
+        end
+        object lblAnyo: TcxLabel
+          Left = 8
+          Top = 44
+          AutoSize = False
+          Caption = 'A'#241'o : -'
+          Style.TextColor = clBlue
+          TabOrder = 1
+          Transparent = True
+          Height = 19
+          Width = 249
+        end
+        object lblPais: TcxLabel
+          Left = 8
+          Top = 64
+          AutoSize = False
+          Caption = 'Pa'#237's : -'
+          Style.TextColor = clBlue
+          TabOrder = 2
+          Transparent = True
+          Height = 19
+          Width = 249
+        end
+        object lblFormato: TcxLabel
+          Left = 8
+          Top = 84
+          AutoSize = False
+          Caption = 'Formato : -'
+          Style.TextColor = clBlue
+          TabOrder = 3
+          Transparent = True
+          Height = 30
+          Width = 249
+        end
+        object lblSello: TcxLabel
+          Left = 8
+          Top = 120
+          AutoSize = False
+          Caption = 'Sello : -'
+          Style.TextColor = clBlue
+          TabOrder = 4
+          Transparent = True
+          Height = 30
+          Width = 249
+        end
+        object lblGenero: TcxLabel
+          Left = 9
+          Top = 156
+          AutoSize = False
+          Caption = 'G'#233'nero : -'
+          Style.TextColor = clBlue
+          TabOrder = 5
+          Transparent = True
+          Height = 30
+          Width = 249
+        end
+      end
+    end
+    object pnlResultados: TdxPanel
+      Left = 304
+      Top = 0
+      Width = 503
+      Height = 508
+      Align = alClient
+      TabOrder = 2
+      ExplicitHeight = 531
+      object pnlPaginacion: TdxPanel
+        Left = 0
+        Top = 471
+        Width = 501
+        Height = 35
+        Align = alBottom
+        LookAndFeel.SkinName = 'Blue'
+        TabOrder = 0
+        ExplicitTop = 494
+        object lblPagina: TcxLabel
+          Left = 46
+          Top = 10
+          Caption = '-'
+          TabOrder = 2
+          Transparent = True
+        end
+        object btnAnterior: TcxButton
+          Left = 8
+          Top = 5
+          Width = 30
+          Height = 25
+          Enabled = False
+          LookAndFeel.SkinName = 'Office2010Silver'
+          OptionsImage.Glyph.SourceDPI = 96
+          OptionsImage.Glyph.Data = {
+            89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+            F80000000473424954080808087C0864880000024A494441544889CD954D4854
+            511480BFF3E68DFF395496FD8123866111650581C56085464341BF8B8A8230C8
+            AC4D0BB55D4482DBC036151A15115924955A51100C45455623281696A658C158
+            9834CD3863EFDD168E8931E2739C457771DFE2DEF37DF71CEEB90FFE979196E1
+            64DB99E7ECBFE05B5E5C79CF729C6665D38CCC1C8A2BEE929EB9B85A44BC367B
+            B265813ED98659CE95141EBF26298EB9E744A40C402CE32711CC76E6B3E9C44D
+            3D2125BD4E440E4C813BB960FEB20DB8CA2E27DA1392AF8BC88E58E0130A16AD
+            70B3FEC8F954DD9ED4202245B1C2214A399D6B775370A8C6A1D9F4261159172D
+            281C18145FE78BA840A51400FD5D2DB4379F1D2FC82D3CCC9ABD557334CDF650
+            44F2633DB552AAE77B8FD779BFAA68AC4479454759B5E7F4421179242279B1C2
+            0144246BB4383A40FEAE532CDD7C2C2702CF9E0EFCAF24F2D5EDA933C9DD589A
+            25221E1159100F388061982302D1EC0482439AE9372C75B5D5110C0E01A0857F
+            FAE87D75BBDB34950BE88D97C08C64A001B4D697F3E9595D27E0023EC443A050
+            630294494763355D9EDA9E4826EDD3822BBE44DA617C2777345513F27FFB9AE7
+            AE2C041E00ABA3018C7050FCBE8F139C7C641AE8F502133C8CD9AE12966C39E9
+            B069D20C14FCBB3ED8D7264F6BB65BCA26EACDE9F6D4D276AB625029B318786C
+            8934150140DFEB065AEBCB7F0DFF36B62A4563DC05009FDFDCE1EDD5D29032C2
+            3B811B711700F4BF7B42CB95D2E1E1F0D03EA5D425056AF40AC64500D0FFDEC3
+            CB8B074D23E42F11705BA633B5DF2B498E7924A665100EFC2038D06729E60F32
+            0CBE4E1904B63C0000000049454E44AE426082}
+          TabOrder = 0
+          OnClick = btnAnteriorClick
+        end
+        object btnSiguiente: TcxButton
+          Left = 441
+          Top = 5
+          Width = 30
+          Height = 25
+          Enabled = False
+          LookAndFeel.SkinName = 'Office2010Silver'
+          OptionsImage.Glyph.SourceDPI = 96
+          OptionsImage.Glyph.Data = {
+            89504E470D0A1A0A0000000D4948445200000018000000180806000000E0773D
+            F80000000473424954080808087C08648800000236494441544889CD935F4893
+            5118C69FF7FBBEB14D710B16B998E8420AB4462C8A286A2D490CEBA2B2AE62F4
+            87288A752114D55574B5FE40574960258611580A690A468168D9552ECBA58661
+            1A3323FB3389A4E176DE2EF66994DFEA737E173D17E7E29CE739BFF3BEE71CE0
+            7FD1C623D7B1B7FAA367D7A55E2CC85BA13B27E935CA260B88A8C76A77864A4F
+            DC83C3ED3516404420224992E8B439DB5E555279979CC57EE3007FC08E99B3EC
+            37FDC13A65F1F2CDC6035448403159EEF88FDF36BBD756180F50213B6559B9BF
+            FE605576E18680B60700966EDA0F9767CB7448D3E8707B61B52F62AD3566EE62
+            C1DBC20D6727FA1F5E9D0DF0076F216F65D9301115645A0D333F6746596FCBE5
+            F197CDA199F99916CD677335EF254287677BA56BD59E73BF03D2B52503481111
+            3D2E2A3D5AB8EEC01580A414209914860054C81222EACC5F535160732E830200
+            F11F717CF91C330C024092645982A4185F01807742B0EF435FFBDB6F6303D397
+            ACF9FA32D11B00BEB117CD83CF6A0F834522056000CC783FCFCD5F09C1BE68B8
+            69A4A7FE24582400207507B16804969C5C1748FD181ACA72E4C364B5A52BB51B
+            C0D691AE9A4F7DAD1700FED572DDEF73F5BE6AE4169768019E0AC1E5C34F6A26
+            FA5B43B31615BD80347A0460C7EBB68BDF873AAE691A320630734B5260F760DB
+            F9F850E78DB4BE4C01F50007228D67A646BB1BFF6A9C0380C1A9A13629128722
+            0DA7C468B8E99FA939554040B948C61F84EB823C3ED0AE37A34F169B13E69C85
+            989A8C61F26B54F7A17E025B69B8E4B96C1EA10000000049454E44AE426082}
+          TabOrder = 1
+          OnClick = btnSiguienteClick
+        end
+      end
+      object lvResultados: TcxListView
+        Left = 0
+        Top = 0
+        Width = 501
+        Height = 471
+        Align = alClient
+        Columns = <
+          item
+            Caption = 'T'#237'tulo'
+            Width = 185
+          end
+          item
+            Caption = 'A'#241'o'
+            Width = 45
+          end
+          item
+            Caption = 'Pa'#237's'
+            Width = 55
+          end
+          item
+            Caption = 'Formato'
+            Width = 100
+          end
+          item
+            Caption = 'Sello'
+            Width = 70
+          end>
+        ReadOnly = True
+        RowSelect = True
+        Style.LookAndFeel.ScrollbarMode = sbmClassic
+        Style.LookAndFeel.ScrollMode = scmClassic
+        Style.LookAndFeel.SkinName = 'SkinAzul'
+        StyleDisabled.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleDisabled.LookAndFeel.ScrollMode = scmClassic
+        StyleDisabled.LookAndFeel.SkinName = 'SkinAzul'
+        StyleFocused.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleFocused.LookAndFeel.ScrollMode = scmClassic
+        StyleFocused.LookAndFeel.SkinName = 'SkinAzul'
+        StyleHot.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleHot.LookAndFeel.ScrollMode = scmClassic
+        StyleHot.LookAndFeel.SkinName = 'SkinAzul'
+        StyleReadOnly.LookAndFeel.ScrollbarMode = sbmClassic
+        StyleReadOnly.LookAndFeel.ScrollMode = scmClassic
+        StyleReadOnly.LookAndFeel.SkinName = 'SkinAzul'
+        TabOrder = 1
+        ViewStyle = vsReport
+        OnSelectItem = lvResultadosSelectItem
+        ExplicitHeight = 494
+      end
+    end
+  end
+  object dlgAbrirMP3: TOpenDialog
+    Filter = 'Archivos MP3|*.mp3'
+    Options = [ofAllowMultiSelect, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Title = 'Seleccionar archivos MP3'
+    Left = 808
+    Top = 8
+  end
+end
